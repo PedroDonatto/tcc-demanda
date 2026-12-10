@@ -390,7 +390,7 @@ input[type=range]{min-height:28px}
     <div class="tese" id="tese-cards"></div>
     <div class="acoes-tese">
       <a class="btn grande" href="apresentacao.html" id="btn-defesa">▶ Abrir a apresentação da defesa</a>
-      <button class="btn sec grande" type="button" id="btn-ir-banca">Perguntas da banca, já respondidas</button>
+      <button class="btn sec grande" type="button" id="btn-ir-banca">Perguntas frequentes, com dados</button>
     </div>
   </section>
 
@@ -492,7 +492,7 @@ input[type=range]{min-height:28px}
     </div>
   </section>
 
-  <section class="bloco" id="mural" aria-labelledby="t-mural">
+  <section class="bloco" id="mural" aria-labelledby="t-mural" hidden>
     <div class="cab">
       <span class="olho">Espaço do time</span>
       <h2 id="t-mural">Mural de descobertas</h2>
@@ -550,7 +550,7 @@ input[type=range]{min-height:28px}
     <div class="cartao" style="display:grid;gap:12px">
       <div class="chips" id="perg-chips">
         <button>Quais regiões merecem mais atenção no 1º semestre de 2026?</button>
-        <button>Explique para a banca, em 4 frases, como o modelo foi validado.</button>
+        <button>Explique, em 4 frases, como o modelo foi validado.</button>
         <button>A pandemia mudou o padrão de internações? Como?</button>
         <button>Quais as limitações deste estudo?</button>
       </div>
@@ -561,8 +561,8 @@ input[type=range]{min-height:28px}
 
   <section class="bloco" id="lab" aria-labelledby="t-lab" hidden>
     <div class="cab">
-      <span class="olho">Laboratório da banca</span>
-      <h2 id="t-lab">As perguntas que a banca vai fazer, respondidas com dados</h2>
+      <span class="olho">Laboratório</span>
+      <h2 id="t-lab">As principais perguntas sobre o modelo, respondidas com dados</h2>
       <p id="lab-sub"></p>
     </div>
     <div class="hipoteses" id="hipoteses"></div>
@@ -588,7 +588,7 @@ input[type=range]{min-height:28px}
   <section class="bloco" id="banca" aria-labelledby="t-banca">
     <div class="cab">
       <span class="olho">Preparação para a defesa</span>
-      <h2 id="t-banca">Perguntas que a banca vai fazer</h2>
+      <h2 id="t-banca">Perguntas frequentes</h2>
       <p>Respostas curtas, com os números do estudo. Toque numa pergunta para abrir.</p>
     </div>
     <div class="faq" id="faq"></div>
@@ -617,9 +617,9 @@ input[type=range]{min-height:28px}
 
   <section class="bloco" id="parecer-sec" aria-labelledby="t-parecer">
     <div class="cab">
-      <span class="olho">Parecer · visão do professor</span>
-      <h2 id="t-parecer">O que a banca procura, e onde está a prova</h2>
-      <p>Toque num item para ver a pergunta da banca e a nossa resposta. O link leva até a prova na página.</p>
+      <span class="olho">Parecer · critérios de qualidade</span>
+      <h2 id="t-parecer">Critérios de qualidade, e onde está a prova</h2>
+      <p>Toque num item para ver a pergunta e a nossa resposta. O link leva até a prova na página.</p>
     </div>
     <div style="display:grid;gap:8px;max-width:520px"><div class="progresso"><i id="parecer-barra"></i></div><span class="olho" id="parecer-txt"></span></div>
     <div class="parecer" id="parecer"></div>
@@ -854,7 +854,7 @@ const cena = (() => {
   function redimensionar() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
-    const asp = w / h, vis = Math.max(Dp * 0.95, (W * 0.78) / asp);
+    const asp = w / h, vis = Math.max(Dp * 0.95, (W * 0.78) / asp) * (innerWidth > 1040 ? 1.15 : 1);
     cam.left = -vis * asp / 2; cam.right = vis * asp / 2; cam.top = vis / 2; cam.bottom = -vis / 2;
     cam.updateProjectionMatrix();
   }
@@ -867,7 +867,7 @@ const cena = (() => {
     if (!reduzir) ang += dt * 0.06;
     const raio = 46, a = Math.PI / 4 + Math.sin(ang) * 0.35;
     cam.position.set(Math.sin(a) * raio, 34, Math.cos(a) * raio + (innerWidth < 640 ? 0 : 0));
-    cam.lookAt(innerWidth > 1040 ? 6 : 0, 0, 2);
+    cam.lookAt(innerWidth > 1040 ? 14 : 0, 0, 2);
     const k = reduzir ? 1 : Math.min(1, dt * 7);
     for (let i = 0; i < MAX; i++) {
       tam[i] += (Math.max(alvoOc[i], alvoFa[i]) - tam[i]) * k;
@@ -1749,11 +1749,11 @@ function parecer() {
   const S = !!(D.experimentos && D.experimentos.shap && D.experimentos.shap.entidades);
   const nAv = typeof avaliacao !== "undefined" ? avaliacao.total() : 0;
   const itens = [
-    ["Pergunta de pesquisa e hipóteses claras", "A banca pergunta: o que exatamente vocês queriam provar?", "Quatro hipóteses testadas com dados, cada uma com veredito.", E, "lab"],
+    ["Pergunta de pesquisa e hipóteses claras", "Pergunta: o que exatamente vocês queriam provar?", "Quatro hipóteses testadas com dados, cada uma com veredito.", E, "lab"],
     ["Dados públicos, recorte e limites documentados", "De onde vêm os dados e o que fica de fora?", "SIH-SUS, CNES e IBGE; internações novas por residência e data; limitações listadas.", true, "banca"],
     ["Sem vazamento de dados", "Como garantem que o modelo não viu o futuro?", "Atributos só com o passado, walk-forward e teste automático que comprova.", true, "ia"],
     ["Comparação com métodos estatísticos clássicos", "A IA ganha de um bom método tradicional?", `ETS${M.SARIMA ? " e SARIMA" : ""} no mesmo protocolo; resultado honesto: empate estatístico.`, E, "lab"],
-    ["Ajuste de hiperparâmetros sem tocar no teste", "Vocês ajustaram o modelo olhando a resposta?", "Não: a busca usou só o ano anterior ao teste.", E, "lab"],
+    ["Ajuste de hiperparâmetros sem tocar no teste", "Vocês ajustaram o modelo olhando a resposta?", "Sem olhar o teste: a busca usou só 2024, o ano anterior ao teste.", E, "lab"],
     ["Ablação da engenharia de atributos", "Cada grupo de pistas ajuda mesmo?", N.ganhoAtrib != null ? `Sim: sazonalidade e médias reduzem o erro em ${nf1.format(N.ganhoAtrib)}%.` : "Ver laboratório.", E, "lab"],
     ["Significância estatística", "A diferença entre modelos pode ser sorte?", "Diebold-Mariano e Wilcoxon para cada par de modelos.", E, "lab"],
     ["Margem de erro validada fora da amostra", "Dá para confiar na faixa de erro?", N.conformal != null ? `Validação conformal: ${nf1.format(N.conformal)}% de cobertura (meta 80%).` : "Conferida com o real de 2026.", true, "ia"],
@@ -1763,7 +1763,6 @@ function parecer() {
     ["Análise de erro", "Onde a IA erra mais?", "Por porte da região, viés e meses fora da faixa.", E, "lab"],
     ["Aplicação prática", "Isso serve para quem planeja leitos?", "Simulador de leitos, apontamentos por região e modo apresentação.", true, "simulador"],
     ["Reprodutível e atualizado sozinho", "Outra pessoa consegue refazer?", "Código público no GitHub, testes automáticos e atualização mensal automática.", true, "rodape"],
-    ["Validação com usuários", "Quem vai usar aprovou?", nAv ? `Em andamento: ${nAv} avaliação${nAv === 1 ? "" : "ões"} recebida${nAv === 1 ? "" : "s"} no formulário da Sala.` : "Em andamento: formulário de avaliação aberto na versão do time.", "and", "avaliacao"],
   ];
   const ok = itens.filter(i => i[3] === true).length, and = itens.filter(i => i[3] === "and").length;
   document.getElementById("parecer-barra").style.width = ((ok + and * .5) / itens.length * 100) + "%";

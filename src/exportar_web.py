@@ -48,7 +48,8 @@ def main() -> None:
     painel = io_utils.ler(P / "painel_regiao.parquet")
     mun = io_utils.ler(P / "ibge_municipios.parquet")
     nomes = (mun.drop_duplicates("reg_imediata_id")
-                .set_index("reg_imediata_id")["reg_imediata"].to_dict())
+                .set_index("reg_imediata_id")["reg_imediata"]
+                .str.replace("\u00bf", "-", regex=False).to_dict())
     pr = pd.read_csv(O / "previsao_regiao.csv", parse_dates=["mes"])
     pt = pd.read_csv(O / "previsao_total.csv", parse_dates=["mes"])
     bt25 = pd.read_csv(O / "previsoes_regiao.csv", parse_dates=["mes"])
