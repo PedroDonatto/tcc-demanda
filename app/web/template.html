@@ -337,6 +337,12 @@ input[type=range]{min-height:28px}
   .placar b{font-size:1.4rem}
   .btn{padding:11px 16px}
 }
+/* celular estreito (até 600px) */
+@media (max-width:600px){
+  .ctrl{flex:1 1 100%}
+  section.bloco,section.hero{scroll-margin-top:220px}
+  .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -1074,7 +1080,7 @@ const desafio = (() => {
     r = {e, k, mes, hist, revelado: false};
     const mx = Math.max(...hist.map(h => h.v));
     slider.max = Math.max(10, Math.ceil(mx * 1.7)); slider.value = hist[hist.length - 1].v; out.textContent = fmt(+slider.value);
-    document.getElementById("desafio-tit").textContent = `${e.id === "total" ? "Estado de SP" : e.nome} · quanto foi em ${rotMes(mes)}?`;
+    document.getElementById("desafio-tit").textContent = `${e.id === "total" ? "Estado de SP" : (matchMedia("(max-width:600px)").matches ? "Região " : "") + e.nome} · quanto foi em ${rotMes(mes)}?`;
     document.getElementById("resultado").innerHTML = "";
     document.getElementById("revelar").disabled = false;
     document.getElementById("pt-ia-rot").textContent = NOME_MODELO[adversario()];
@@ -1101,7 +1107,7 @@ const desafio = (() => {
       g.append("text").attr("x", w - m.r).attr("y", y(v) - 5).attr("text-anchor", "end").attr("fill", cor).attr("font-size", 11).attr("font-family", "IBM Plex Mono, monospace").text(rot); };
     linha(+slider.value, C("texto"), `seu palpite: ${fmt(+slider.value)}`);
     if (r.revelado) linha(am[ia][r.k], C("monitor"), `IA: ${fmt(am[ia][r.k])}`);
-    svg.append("g").selectAll("text").data(itens).join("text").attr("x", (d, i) => x(i) + x.bandwidth() / 2).attr("y", h - 8).attr("text-anchor", "middle").attr("fill", C("texto-2")).attr("font-size", 10.5).attr("font-family", "IBM Plex Mono, monospace").text(d => d.rot);
+    svg.append("g").selectAll("text").data(itens).join("text").attr("x", (d, i) => x(i) + x.bandwidth() / 2).attr("y", h - 8).attr("text-anchor", "middle").attr("fill", C("texto-2")).attr("font-size", 10.5).attr("font-family", "IBM Plex Mono, monospace").text((d, i) => matchMedia("(max-width:600px)").matches && (itens.length - 1 - i) % 2 ? "" : d.rot);
   }
   slider.addEventListener("input", () => r && desenhar());
   function revelar() {
