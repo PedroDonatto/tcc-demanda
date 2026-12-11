@@ -358,7 +358,7 @@ input[type=range]{min-height:28px}
     <div class="hero-tit">
       <h1 id="t-hero">Quantas pessoas vão precisar de <em>internação por depressão e bipolaridade</em> no SUS de São Paulo?</h1>
       <p>Arraste a linha do tempo. Cada leito aceso na ala virtual é ocupado por pacientes com transtornos de humor (CID F30–F39). Os leitos âmbar são a margem de segurança da previsão.</p>
-      <button class="btn btn-tour" id="btn-tour"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Modo apresentação</button>
+      <button class="btn btn-tour" id="btn-tour" hidden><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Modo apresentação</button>
     </div>
     <div class="palco">
       <canvas id="cena" aria-label="Ala hospitalar virtual: leitos ocupados conforme a demanda do mês"></canvas>
@@ -385,11 +385,11 @@ input[type=range]{min-height:28px}
     <div class="cab">
       <span class="olho">A tese em 1 minuto</span>
       <h2 id="t-tese">O que este trabalho prova</h2>
-      <p>Quatro números que resumem a defesa. A prova de cada um está mais abaixo e na apresentação.</p>
+      <p>Quatro números que resumem o projeto. A prova de cada um está mais abaixo.</p>
     </div>
     <div class="tese" id="tese-cards"></div>
     <div class="acoes-tese">
-      <a class="btn grande" href="apresentacao.html" id="btn-defesa">▶ Abrir a apresentação da defesa</a>
+      <a class="btn grande" href="apresentacao.html" id="btn-defesa" hidden>▶ Abrir a apresentação da defesa</a>
       <button class="btn sec grande" type="button" id="btn-ir-banca">Perguntas frequentes, com dados</button>
     </div>
   </section>
@@ -496,7 +496,7 @@ input[type=range]{min-height:28px}
     <div class="cab">
       <span class="olho">Espaço do time</span>
       <h2 id="t-mural">Mural de descobertas</h2>
-      <p>Fixe uma observação no mês e na região que você está vendo lá em cima: um insight pro texto do TCC, uma dúvida pro orientador ou uma tarefa pro grupo. Todo mundo com acesso vê e pode marcar tarefas como feitas.</p>
+      <p>Fixe uma observação no mês e na região que você está vendo lá em cima: um insight, uma dúvida ou uma tarefa pro grupo. Todo mundo com acesso vê e pode marcar tarefas como feitas.</p>
     </div>
     <div class="dois">
       <div class="cartao" style="display:grid;gap:10px">
@@ -569,7 +569,7 @@ input[type=range]{min-height:28px}
     <div class="dois">
       <div class="cartao">
         <h3>Engenharia de atributos, degrau por degrau</h3>
-        <p class="como-ler" style="margin:8px 0 6px"><b>Como ler:</b> cada barra treina o mesmo modelo com mais pistas. Barra mais baixa = menos erro. É o teste do título do TCC.</p>
+        <p class="como-ler" style="margin:8px 0 6px"><b>Como ler:</b> cada barra treina o mesmo modelo com mais pistas. Barra mais baixa = menos erro. É o teste central do estudo.</p>
         <svg id="graf-ablacao" role="img" aria-label="Erro por grupo de atributos"></svg>
       </div>
       <div class="cartao">
@@ -587,7 +587,7 @@ input[type=range]{min-height:28px}
 
   <section class="bloco" id="banca" aria-labelledby="t-banca">
     <div class="cab">
-      <span class="olho">Preparação para a defesa</span>
+      <span class="olho">Dúvidas comuns</span>
       <h2 id="t-banca">Perguntas frequentes</h2>
       <p>Respostas curtas, com os números do estudo. Toque numa pergunta para abrir.</p>
     </div>
@@ -1761,7 +1761,7 @@ function parecer() {
     ["Explicação de cada previsão", "Como a IA decide?", "Valores SHAP: a soma das pistas dá exatamente a previsão.", S, "porque"],
     ["Coerência entre regiões e estado", "As previsões regionais batem com a do estado?", "Sim: a previsão do estado é a soma das 53 regiões (reconciliação bottom-up).", true, "tabela"],
     ["Análise de erro", "Onde a IA erra mais?", "Por porte da região, viés e meses fora da faixa.", E, "lab"],
-    ["Aplicação prática", "Isso serve para quem planeja leitos?", "Simulador de leitos, apontamentos por região e modo apresentação.", true, "simulador"],
+    ["Aplicação prática", "Isso serve para quem planeja leitos?", "Simulador de leitos e apontamentos por região.", true, "simulador"],
     ["Reprodutível e atualizado sozinho", "Outra pessoa consegue refazer?", "Código público no GitHub, testes automáticos e atualização mensal automática.", true, "rodape"],
   ];
   const ok = itens.filter(i => i[3] === true).length, and = itens.filter(i => i[3] === "and").length;
